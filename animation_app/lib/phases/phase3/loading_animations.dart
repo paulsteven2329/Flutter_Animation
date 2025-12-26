@@ -18,7 +18,7 @@ class _SpinningLoaderState extends State<SpinningLoader>
   @override
   void initState() {
     super.initState();
-    
+
     _spinController = AnimationController(
       duration: const Duration(seconds: 2),
       vsync: this,
@@ -32,18 +32,11 @@ class _SpinningLoaderState extends State<SpinningLoader>
     _spinAnimation = Tween<double>(
       begin: 0,
       end: 2 * pi,
-    ).animate(CurvedAnimation(
-      parent: _spinController,
-      curve: Curves.linear,
-    ));
+    ).animate(CurvedAnimation(parent: _spinController, curve: Curves.linear));
 
-    _scaleAnimation = Tween<double>(
-      begin: 0.8,
-      end: 1.2,
-    ).animate(CurvedAnimation(
-      parent: _scaleController,
-      curve: Curves.easeInOut,
-    ));
+    _scaleAnimation = Tween<double>(begin: 0.8, end: 1.2).animate(
+      CurvedAnimation(parent: _scaleController, curve: Curves.easeInOut),
+    );
 
     _spinController.repeat();
     _scaleController.repeat(reverse: true);
@@ -79,6 +72,7 @@ class _SpinningLoaderState extends State<SpinningLoader>
                 borderRadius: BorderRadius.circular(25),
                 boxShadow: [
                   BoxShadow(
+                    // ignore: deprecated_member_use
                     color: const Color(0xFF6C5CE7).withOpacity(0.3),
                     blurRadius: 10,
                     spreadRadius: 2,
@@ -86,11 +80,7 @@ class _SpinningLoaderState extends State<SpinningLoader>
                 ],
               ),
               child: const Center(
-                child: Icon(
-                  Icons.refresh,
-                  color: Colors.white,
-                  size: 24,
-                ),
+                child: Icon(Icons.refresh, color: Colors.white, size: 24),
               ),
             ),
           ),
@@ -107,15 +97,14 @@ class WaveLoader extends StatefulWidget {
   State<WaveLoader> createState() => _WaveLoaderState();
 }
 
-class _WaveLoaderState extends State<WaveLoader>
-    with TickerProviderStateMixin {
+class _WaveLoaderState extends State<WaveLoader> with TickerProviderStateMixin {
   late List<AnimationController> _controllers;
   late List<Animation<double>> _animations;
 
   @override
   void initState() {
     super.initState();
-    
+
     _controllers = List.generate(5, (index) {
       return AnimationController(
         duration: const Duration(milliseconds: 600),
@@ -127,10 +116,7 @@ class _WaveLoaderState extends State<WaveLoader>
       return Tween<double>(
         begin: 0.5,
         end: 1.5,
-      ).animate(CurvedAnimation(
-        parent: controller,
-        curve: Curves.easeInOut,
-      ));
+      ).animate(CurvedAnimation(parent: controller, curve: Curves.easeInOut));
     }).toList();
 
     _startWaveAnimation();
@@ -200,19 +186,15 @@ class _MorphingLoaderState extends State<MorphingLoader>
   @override
   void initState() {
     super.initState();
-    
+
     _morphController = AnimationController(
       duration: const Duration(seconds: 2),
       vsync: this,
     );
 
-    _morphAnimation = Tween<double>(
-      begin: 0,
-      end: 1,
-    ).animate(CurvedAnimation(
-      parent: _morphController,
-      curve: Curves.easeInOut,
-    ));
+    _morphAnimation = Tween<double>(begin: 0, end: 1).animate(
+      CurvedAnimation(parent: _morphController, curve: Curves.easeInOut),
+    );
 
     _colorAnimation = ColorTween(
       begin: const Color(0xFF6C5CE7),
@@ -243,7 +225,10 @@ class _MorphingLoaderState extends State<MorphingLoader>
             ),
             boxShadow: [
               BoxShadow(
-                color: _colorAnimation.value?.withOpacity(0.3) ?? Colors.transparent,
+                color:
+                    // ignore: deprecated_member_use
+                    _colorAnimation.value?.withOpacity(0.3) ??
+                    Colors.transparent,
                 blurRadius: 10 + (10 * _morphAnimation.value),
                 spreadRadius: 2 + (3 * _morphAnimation.value),
               ),
@@ -270,7 +255,7 @@ class _ParticleLoaderState extends State<ParticleLoader>
   @override
   void initState() {
     super.initState();
-    
+
     _particleController = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
@@ -339,8 +324,5 @@ class Particle {
   final double angle;
   final Color color;
 
-  Particle({
-    required this.angle,
-    required this.color,
-  });
+  Particle({required this.angle, required this.color});
 }

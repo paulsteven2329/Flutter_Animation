@@ -4,10 +4,7 @@ import 'package:flutter/services.dart';
 class AnimatedOnboarding extends StatefulWidget {
   final VoidCallback onComplete;
 
-  const AnimatedOnboarding({
-    super.key,
-    required this.onComplete,
-  });
+  const AnimatedOnboarding({super.key, required this.onComplete});
 
   @override
   State<AnimatedOnboarding> createState() => _AnimatedOnboardingState();
@@ -18,12 +15,12 @@ class _AnimatedOnboardingState extends State<AnimatedOnboarding>
   late AnimationController _slideController;
   late AnimationController _fadeController;
   late AnimationController _scaleController;
-  
+
   late Animation<Offset> _slideAnimation;
   late Animation<double> _fadeAnimation;
   late Animation<double> _scaleAnimation;
 
-  PageController _pageController = PageController();
+  final PageController _pageController = PageController();
   int _currentPage = 0;
 
   final List<OnboardingPage> _pages = [
@@ -56,45 +53,35 @@ class _AnimatedOnboardingState extends State<AnimatedOnboarding>
   @override
   void initState() {
     super.initState();
-    
+
     _slideController = AnimationController(
       duration: const Duration(milliseconds: 600),
       vsync: this,
     );
-    
+
     _fadeController = AnimationController(
       duration: const Duration(milliseconds: 800),
       vsync: this,
     );
-    
+
     _scaleController = AnimationController(
       duration: const Duration(milliseconds: 500),
       vsync: this,
     );
 
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(1.0, 0.0),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _slideController,
-      curve: Curves.easeOutCubic,
-    ));
+    _slideAnimation =
+        Tween<Offset>(begin: const Offset(1.0, 0.0), end: Offset.zero).animate(
+          CurvedAnimation(parent: _slideController, curve: Curves.easeOutCubic),
+        );
 
     _fadeAnimation = Tween<double>(
       begin: 0.0,
       end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeIn,
-    ));
+    ).animate(CurvedAnimation(parent: _fadeController, curve: Curves.easeIn));
 
-    _scaleAnimation = Tween<double>(
-      begin: 0.5,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _scaleController,
-      curve: Curves.elasticOut,
-    ));
+    _scaleAnimation = Tween<double>(begin: 0.5, end: 1.0).animate(
+      CurvedAnimation(parent: _scaleController, curve: Curves.elasticOut),
+    );
 
     _startAnimations();
   }
@@ -162,7 +149,7 @@ class _AnimatedOnboardingState extends State<AnimatedOnboarding>
                   ),
                 ),
               ),
-              
+
               // Page content
               Expanded(
                 child: PageView.builder(
@@ -171,7 +158,7 @@ class _AnimatedOnboardingState extends State<AnimatedOnboarding>
                     setState(() {
                       _currentPage = index;
                     });
-                    
+
                     // Restart animations for new page
                     _slideController.reset();
                     _scaleController.reset();
@@ -183,12 +170,12 @@ class _AnimatedOnboardingState extends State<AnimatedOnboarding>
                   },
                 ),
               ),
-              
+
               // Page indicators
               _buildPageIndicators(),
-              
+
               const SizedBox(height: 32),
-              
+
               // Action button
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 32),
@@ -224,7 +211,7 @@ class _AnimatedOnboardingState extends State<AnimatedOnboarding>
                   },
                 ),
               ),
-              
+
               const SizedBox(height: 32),
             ],
           ),
@@ -251,18 +238,14 @@ class _AnimatedOnboardingState extends State<AnimatedOnboarding>
                     color: page.color.withValues(alpha: 0.2),
                     shape: BoxShape.circle,
                   ),
-                  child: Icon(
-                    page.icon,
-                    size: 60,
-                    color: page.color,
-                  ),
+                  child: Icon(page.icon, size: 60, color: page.color),
                 ),
               );
             },
           ),
-          
+
           const SizedBox(height: 48),
-          
+
           SlideTransition(
             position: _slideAnimation,
             child: FadeTransition(
@@ -277,9 +260,9 @@ class _AnimatedOnboardingState extends State<AnimatedOnboarding>
               ),
             ),
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           SlideTransition(
             position: _slideAnimation,
             child: FadeTransition(

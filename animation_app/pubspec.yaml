@@ -38,10 +38,10 @@ dependencies:
   # Animation packages
   provider: ^6.1.1
   animations: ^2.0.7
-  rive: ^0.12.4
-  lottie: ^2.7.0
+  lottie: ^3.3.2
   flutter_staggered_animations: ^1.1.1
   vector_math: ^2.1.4
+  cached_network_image: ^3.4.1
 
 dev_dependencies:
   flutter_test:

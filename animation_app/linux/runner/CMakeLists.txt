@@ -23,4 +23,8 @@ add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
 target_link_libraries(${BINARY_NAME} PRIVATE flutter)
 target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GTK)
 
+# Ensure we link the C++ standard library explicitly to resolve symbols
+# required by some prebuilt plugin shared libraries (e.g. librive_native_plugin.so).
+target_link_libraries(${BINARY_NAME} PRIVATE stdc++)
+
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")

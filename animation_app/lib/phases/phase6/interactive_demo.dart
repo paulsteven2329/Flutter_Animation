@@ -52,9 +52,9 @@ class _InteractiveDemoState extends State<InteractiveDemo> {
                       duration: const Duration(milliseconds: 300),
                       margin: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: isSelected 
-                          ? Theme.of(context).colorScheme.primary 
-                          : Colors.transparent,
+                        color: isSelected
+                            ? Theme.of(context).colorScheme.primary
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(22),
                       ),
                       child: Center(
@@ -94,9 +94,24 @@ class DraggableCardsDemo extends StatefulWidget {
 
 class _DraggableCardsDemoState extends State<DraggableCardsDemo> {
   final List<CardData> _cards = [
-    CardData(id: 1, title: 'Card 1', color: const Color(0xFF6C5CE7), offset: Offset.zero),
-    CardData(id: 2, title: 'Card 2', color: const Color(0xFF00B894), offset: const Offset(20, 20)),
-    CardData(id: 3, title: 'Card 3', color: const Color(0xFFE17055), offset: const Offset(40, 40)),
+    CardData(
+      id: 1,
+      title: 'Card 1',
+      color: const Color(0xFF6C5CE7),
+      offset: Offset.zero,
+    ),
+    CardData(
+      id: 2,
+      title: 'Card 2',
+      color: const Color(0xFF00B894),
+      offset: const Offset(20, 20),
+    ),
+    CardData(
+      id: 3,
+      title: 'Card 3',
+      color: const Color(0xFFE17055),
+      offset: const Offset(40, 40),
+    ),
   ];
 
   @override
@@ -124,11 +139,16 @@ class _DraggableCardsDemoState extends State<DraggableCardsDemo> {
                     childWhenDragging: Container(),
                     onDragEnd: (details) {
                       setState(() {
-                        final renderBox = context.findRenderObject() as RenderBox;
-                        final localPosition = renderBox.globalToLocal(details.offset);
+                        final renderBox =
+                            context.findRenderObject() as RenderBox;
+                        final localPosition = renderBox.globalToLocal(
+                          details.offset,
+                        );
                         card.offset = Offset(
                           localPosition.dx - 75,
-                          localPosition.dy - 75 - 120, // Adjust for AppBar and padding
+                          localPosition.dy -
+                              75 -
+                              120, // Adjust for AppBar and padding
                         );
                       });
                     },
@@ -146,9 +166,15 @@ class _DraggableCardsDemoState extends State<DraggableCardsDemo> {
                 children: [
                   Row(
                     children: [
-                      Icon(Icons.info_outline, color: Theme.of(context).colorScheme.primary),
+                      Icon(
+                        Icons.info_outline,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
                       const SizedBox(width: 8),
-                      const Text('Interaction Features:', style: TextStyle(fontWeight: FontWeight.bold)),
+                      const Text(
+                        'Interaction Features:',
+                        style: TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 8),
@@ -173,6 +199,7 @@ class _DraggableCardsDemoState extends State<DraggableCardsDemo> {
         borderRadius: BorderRadius.circular(12),
         boxShadow: [
           BoxShadow(
+            // ignore: deprecated_member_use
             color: card.color.withOpacity(0.3),
             blurRadius: isDragging ? 20 : 8,
             spreadRadius: isDragging ? 4 : 2,
@@ -311,7 +338,10 @@ class _SwipeToDismissDemoState extends State<SwipeToDismissDemo> {
                     const SizedBox(height: 16),
                     const Text(
                       'All items dismissed!',
-                      style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                      style: TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                     const SizedBox(height: 20),
                     ElevatedButton(
@@ -380,6 +410,7 @@ class _InteractiveChartDemoState extends State<InteractiveChartDemo>
           const SizedBox(height: 16),
           if (_selectedIndex >= 0)
             Card(
+              // ignore: deprecated_member_use
               color: Theme.of(context).colorScheme.primary.withOpacity(0.1),
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -402,9 +433,7 @@ class _InteractiveChartDemoState extends State<InteractiveChartDemo>
                         ),
                         Text(
                           'Value: ${_data[_selectedIndex].toInt()}',
-                          style: TextStyle(
-                            color: Colors.grey[600],
-                          ),
+                          style: TextStyle(color: Colors.grey[600]),
                         ),
                       ],
                     ),
@@ -416,8 +445,11 @@ class _InteractiveChartDemoState extends State<InteractiveChartDemo>
           Expanded(
             child: GestureDetector(
               onTapUp: (details) {
-                final RenderBox renderBox = context.findRenderObject() as RenderBox;
-                final localPosition = renderBox.globalToLocal(details.globalPosition);
+                final RenderBox renderBox =
+                    context.findRenderObject() as RenderBox;
+                final localPosition = renderBox.globalToLocal(
+                  details.globalPosition,
+                );
                 _handleTap(localPosition);
               },
               child: AnimatedBuilder(
@@ -445,7 +477,7 @@ class _InteractiveChartDemoState extends State<InteractiveChartDemo>
     const barCount = 7;
     final barWidth = (context.size?.width ?? 0) / (barCount * 2);
     final tappedIndex = (position.dx / (barWidth * 2)).floor();
-    
+
     if (tappedIndex >= 0 && tappedIndex < _data.length) {
       setState(() {
         _selectedIndex = tappedIndex;
@@ -474,7 +506,7 @@ class InteractiveChartPainter extends CustomPainter {
       final animatedHeight = isSelected
           ? barHeight * (1 + animationValue * 0.1)
           : barHeight;
-      
+
       final x = i * barWidth * 2 + barWidth * 0.5;
       final y = size.height - animatedHeight - 40;
 
@@ -488,6 +520,7 @@ class InteractiveChartPainter extends CustomPainter {
               const Color(0xFF6C5CE7),
               const Color(0xFFE17055),
               i / data.length,
+              // ignore: deprecated_member_use
             )!.withOpacity(0.7);
 
       canvas.drawRRect(

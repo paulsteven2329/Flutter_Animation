@@ -17,7 +17,9 @@ class BreathingButtonDemo extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
+              // ignore: deprecated_member_use
               Theme.of(context).colorScheme.primary.withOpacity(0.05),
+              // ignore: deprecated_member_use
               Theme.of(context).colorScheme.secondary.withOpacity(0.02),
             ],
           ),
@@ -28,18 +30,12 @@ class BreathingButtonDemo extends StatelessWidget {
             children: [
               const Text(
                 'Foundation: Implicit Animations',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
               const SizedBox(height: 20),
               Text(
                 'A button that breathes with smooth scaling and color transitions',
-                style: TextStyle(
-                  fontSize: 16,
-                  color: Colors.grey[600],
-                ),
+                style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 60),
@@ -72,7 +68,8 @@ class BreathingButtonDemo extends StatelessWidget {
                         const SizedBox(height: 16),
                         const _ConceptItem(
                           icon: Icons.animation,
-                          text: 'AnimationController with TickerProviderStateMixin',
+                          text:
+                              'AnimationController with TickerProviderStateMixin',
                         ),
                         const _ConceptItem(
                           icon: Icons.palette,
@@ -107,10 +104,7 @@ class _ConceptItem extends StatelessWidget {
   final IconData icon;
   final String text;
 
-  const _ConceptItem({
-    required this.icon,
-    required this.text,
-  });
+  const _ConceptItem({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -118,18 +112,9 @@ class _ConceptItem extends StatelessWidget {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          Icon(
-            icon,
-            size: 16,
-            color: Theme.of(context).colorScheme.secondary,
-          ),
+          Icon(icon, size: 16, color: Theme.of(context).colorScheme.secondary),
           const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              text,
-              style: const TextStyle(fontSize: 14),
-            ),
-          ),
+          Expanded(child: Text(text, style: const TextStyle(fontSize: 14))),
         ],
       ),
     );

@@ -115,23 +115,26 @@ class PathAnimationPainter extends CustomPainter {
     final scale = math.min(size.width, size.height) / 4;
 
     path.moveTo(center.dx, center.dy + scale * 0.3);
-    
+
     for (int i = 0; i <= 100; i++) {
       final t = i / 100.0;
       final x = 16 * math.pow(math.sin(t * 2 * math.pi), 3);
-      final y = -(13 * math.cos(t * 2 * math.pi) - 5 * math.cos(2 * t * 2 * math.pi) - 
-               2 * math.cos(3 * t * 2 * math.pi) - math.cos(4 * t * 2 * math.pi));
-      
-      path.lineTo(
-        center.dx + x * scale / 16,
-        center.dy + y * scale / 16,
-      );
+      final y =
+          -(13 * math.cos(t * 2 * math.pi) -
+              5 * math.cos(2 * t * 2 * math.pi) -
+              2 * math.cos(3 * t * 2 * math.pi) -
+              math.cos(4 * t * 2 * math.pi));
+
+      path.lineTo(center.dx + x * scale / 16, center.dy + y * scale / 16);
     }
 
     // Draw the animated path
     final pathMetrics = path.computeMetrics();
     for (final metric in pathMetrics) {
-      final extractedPath = metric.extractPath(0, metric.length * animationValue);
+      final extractedPath = metric.extractPath(
+        0,
+        metric.length * animationValue,
+      );
       canvas.drawPath(extractedPath, paint);
     }
 
@@ -144,7 +147,7 @@ class PathAnimationPainter extends CustomPainter {
         final particlePaint = Paint()
           ..color = const Color(0xFFE17055)
           ..style = PaintingStyle.fill;
-        
+
         canvas.drawCircle(position.position, 6, particlePaint);
       }
     }
@@ -173,7 +176,7 @@ class _ParticleSystemDemoState extends State<ParticleSystemDemo>
       duration: const Duration(seconds: 5),
       vsync: this,
     );
-    
+
     _generateParticles();
     _controller.repeat();
   }
@@ -182,19 +185,21 @@ class _ParticleSystemDemoState extends State<ParticleSystemDemo>
     _particles.clear();
     final random = math.Random();
     for (int i = 0; i < 50; i++) {
-      _particles.add(Particle(
-        x: random.nextDouble() * 400,
-        y: random.nextDouble() * 400,
-        velocityX: (random.nextDouble() - 0.5) * 100,
-        velocityY: (random.nextDouble() - 0.5) * 100,
-        color: Color.fromRGBO(
-          random.nextInt(255),
-          random.nextInt(255),
-          random.nextInt(255),
-          1,
+      _particles.add(
+        Particle(
+          x: random.nextDouble() * 400,
+          y: random.nextDouble() * 400,
+          velocityX: (random.nextDouble() - 0.5) * 100,
+          velocityY: (random.nextDouble() - 0.5) * 100,
+          color: Color.fromRGBO(
+            random.nextInt(255),
+            random.nextInt(255),
+            random.nextInt(255),
+            1,
+          ),
+          size: random.nextDouble() * 8 + 2,
         ),
-        size: random.nextDouble() * 8 + 2,
-      ));
+      );
     }
   }
 
@@ -266,6 +271,7 @@ class ParticleSystemPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     for (final particle in particles) {
       final paint = Paint()
+        // ignore: deprecated_member_use
         ..color = particle.color.withOpacity(1 - animationValue)
         ..style = PaintingStyle.fill;
 
@@ -367,7 +373,8 @@ class BarChartPainter extends CustomPainter {
     final maxValue = data.reduce(math.max);
 
     for (int i = 0; i < data.length; i++) {
-      final barHeight = (data[i] / maxValue) * size.height * 0.8 * animationValue;
+      final barHeight =
+          (data[i] / maxValue) * size.height * 0.8 * animationValue;
       final x = i * barWidth * 2 + barWidth * 0.5;
       final y = size.height - barHeight - 40;
 

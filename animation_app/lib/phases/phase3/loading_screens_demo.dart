@@ -73,7 +73,9 @@ class _LoadingScreensDemoState extends State<LoadingScreensDemo> {
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 colors: [
+                  // ignore: deprecated_member_use
                   Theme.of(context).colorScheme.primary.withOpacity(0.1),
+                  // ignore: deprecated_member_use
                   Theme.of(context).colorScheme.secondary.withOpacity(0.05),
                 ],
               ),
@@ -82,24 +84,18 @@ class _LoadingScreensDemoState extends State<LoadingScreensDemo> {
               children: [
                 const Text(
                   'Explicit Animations',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
                 Text(
                   'Master AnimationController and create custom loading indicators',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey[600],
-                  ),
+                  style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                   textAlign: TextAlign.center,
                 ),
               ],
             ),
           ),
-          
+
           // Loader Selection Tabs
           Container(
             height: 50,
@@ -122,9 +118,9 @@ class _LoadingScreensDemoState extends State<LoadingScreensDemo> {
                       duration: const Duration(milliseconds: 300),
                       margin: const EdgeInsets.all(4),
                       decoration: BoxDecoration(
-                        color: isSelected 
-                          ? Theme.of(context).colorScheme.primary 
-                          : Colors.transparent,
+                        color: isSelected
+                            ? Theme.of(context).colorScheme.primary
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(21),
                       ),
                       child: Center(
@@ -157,7 +153,7 @@ class _LoadingScreensDemoState extends State<LoadingScreensDemo> {
 
   Widget _buildLoaderDemo(int index) {
     final loader = _loaders[index];
-    
+
     return SingleChildScrollView(
       key: ValueKey(index),
       child: Padding(
@@ -172,13 +168,11 @@ class _LoadingScreensDemoState extends State<LoadingScreensDemo> {
                 borderRadius: BorderRadius.circular(16),
                 border: Border.all(color: Colors.grey[200]!),
               ),
-              child: Center(
-                child: loader['widget'],
-              ),
+              child: Center(child: loader['widget']),
             ),
-            
+
             const SizedBox(height: 24),
-            
+
             // Loader Info
             Card(
               child: Padding(
@@ -196,10 +190,7 @@ class _LoadingScreensDemoState extends State<LoadingScreensDemo> {
                     const SizedBox(height: 8),
                     Text(
                       loader['description'],
-                      style: TextStyle(
-                        fontSize: 16,
-                        color: Colors.grey[600],
-                      ),
+                      style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                     ),
                     const SizedBox(height: 20),
                     Row(
@@ -244,9 +235,9 @@ class _LoadingScreensDemoState extends State<LoadingScreensDemo> {
                 ),
               ),
             ),
-            
+
             const SizedBox(height: 20),
-            
+
             // Code Hint Card
             Card(
               color: Colors.grey[50],

@@ -1,3 +1,9 @@
+import 'package:animation_app/phases/phase1/breathing_button_demo.dart';
+import 'package:animation_app/phases/phase2/dashboard_demo.dart';
+import 'package:animation_app/phases/phase3/loading_screens_demo.dart';
+import 'package:animation_app/phases/phase4/navigation_demo.dart';
+import 'package:animation_app/phases/phase5/graphics_demo.dart';
+import 'package:animation_app/phases/phase6/interactive_demo.dart';
 import 'package:flutter/material.dart';
 import '../phases/phase7/major_project_demo.dart';
 
@@ -31,18 +37,12 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 20),
                 const Text(
                   'Welcome to the Flutter Animation Tutorial Series! 🎨',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),
                 Text(
                   'Master Flutter animations through progressive mini-projects',
-                  style: TextStyle(
-                    fontSize: 16,
-                    color: Colors.grey[600],
-                  ),
+                  style: TextStyle(fontSize: 16, color: Colors.grey[600]),
                 ),
                 const SizedBox(height: 30),
                 Expanded(
@@ -148,19 +148,20 @@ class HomeScreen extends StatelessWidget {
                     destination,
                 transitionsBuilder:
                     (context, animation, secondaryAnimation, child) {
-                  const begin = Offset(1.0, 0.0);
-                  const end = Offset.zero;
-                  const curve = Curves.ease;
+                      const begin = Offset(1.0, 0.0);
+                      const end = Offset.zero;
+                      const curve = Curves.ease;
 
-                  var tween = Tween(begin: begin, end: end).chain(
-                    CurveTween(curve: curve),
-                  );
+                      var tween = Tween(
+                        begin: begin,
+                        end: end,
+                      ).chain(CurveTween(curve: curve));
 
-                  return SlideTransition(
-                    position: animation.drive(tween),
-                    child: child,
-                  );
-                },
+                      return SlideTransition(
+                        position: animation.drive(tween),
+                        child: child,
+                      );
+                    },
               ),
             );
           },
@@ -180,11 +181,7 @@ class HomeScreen extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(
-                  icon,
-                  size: 48,
-                  color: color,
-                ),
+                Icon(icon, size: 48, color: color),
                 const SizedBox(height: 12),
                 Text(
                   phase,
@@ -206,10 +203,7 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   subtitle,
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: Colors.grey[600],
-                  ),
+                  style: TextStyle(fontSize: 12, color: Colors.grey[600]),
                   textAlign: TextAlign.center,
                 ),
               ],

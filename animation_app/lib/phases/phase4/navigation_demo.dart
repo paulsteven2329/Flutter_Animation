@@ -29,7 +29,7 @@ class _NavigationDemoState extends State<NavigationDemo> {
         title: Text('Phase 4: ${_titles[_selectedIndex]}'),
         centerTitle: true,
       ),
-      body: _demoScreens[_selectedIndex],
+      body: SafeArea(child: _demoScreens[_selectedIndex]),
       bottomNavigationBar: AnimatedContainer(
         duration: const Duration(milliseconds: 300),
         child: BottomNavigationBar(
@@ -71,18 +71,12 @@ class HeroAnimationDemo extends StatelessWidget {
         children: [
           const Text(
             'Hero Animations',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
             'Tap on any card to see Hero animation in action',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
           const SizedBox(height: 24),
           Expanded(
@@ -104,9 +98,12 @@ class HeroAnimationDemo extends StatelessWidget {
                         Navigator.push(
                           context,
                           PageRouteBuilder(
-                            pageBuilder: (context, animation, secondaryAnimation) =>
-                                HeroDetailScreen(index: index),
-                            transitionDuration: const Duration(milliseconds: 500),
+                            pageBuilder:
+                                (context, animation, secondaryAnimation) =>
+                                    HeroDetailScreen(index: index),
+                            transitionDuration: const Duration(
+                              milliseconds: 500,
+                            ),
                           ),
                         );
                       },
@@ -115,26 +112,43 @@ class HeroAnimationDemo extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                           gradient: LinearGradient(
                             colors: [
-                              Color.lerp(const Color(0xFF6C5CE7), const Color(0xFF00B894), index / 5)!,
-                              Color.lerp(const Color(0xFF00B894), const Color(0xFFE17055), index / 5)!,
+                              Color.lerp(
+                                const Color(0xFF6C5CE7),
+                                const Color(0xFF00B894),
+                                index / 5,
+                              )!,
+                              Color.lerp(
+                                const Color(0xFF00B894),
+                                const Color(0xFFE17055),
+                                index / 5,
+                              )!,
                             ],
                           ),
                         ),
-                        child: Center(
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
+                            mainAxisSize: MainAxisSize.min,
                             children: [
-                              Icon(
-                                _getIconForIndex(index),
-                                size: 40,
-                                color: Colors.white,
-                              ),
-                              const SizedBox(height: 8),
-                              Text(
-                                'Card ${index + 1}',
-                                style: const TextStyle(
+                              Flexible(
+                                child: Icon(
+                                  _getIconForIndex(index),
+                                  size: 32,
                                   color: Colors.white,
-                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 4),
+                              Flexible(
+                                child: FittedBox(
+                                  child: Text(
+                                    'Card ${index + 1}',
+                                    style: const TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 14,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ],
@@ -188,27 +202,39 @@ class HeroDetailScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 gradient: LinearGradient(
                   colors: [
-                    Color.lerp(const Color(0xFF6C5CE7), const Color(0xFF00B894), index / 5)!,
-                    Color.lerp(const Color(0xFF00B894), const Color(0xFFE17055), index / 5)!,
+                    Color.lerp(
+                      const Color(0xFF6C5CE7),
+                      const Color(0xFF00B894),
+                      index / 5,
+                    )!,
+                    Color.lerp(
+                      const Color(0xFF00B894),
+                      const Color(0xFFE17055),
+                      index / 5,
+                    )!,
                   ],
                 ),
               ),
               child: Center(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
                     Icon(
                       _getIconForIndex(index),
-                      size: 80,
+                      size: 78,
                       color: Colors.white,
                     ),
-                    const SizedBox(height: 16),
-                    Text(
-                      'Detailed View ${index + 1}',
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 24,
-                        fontWeight: FontWeight.bold,
+                    const SizedBox(height: 12),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        'Detailed View ${index + 1}',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 24,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                     ),
                   ],
@@ -224,10 +250,7 @@ class HeroDetailScreen extends StatelessWidget {
                 children: [
                   const Text(
                     'Hero Animation Example',
-                    style: TextStyle(
-                      fontSize: 20,
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 16),
                   const Text(
@@ -304,18 +327,12 @@ class CustomTransitionDemo extends StatelessWidget {
         children: [
           const Text(
             'Custom Page Transitions',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
             'Try different transition animations',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
           const SizedBox(height: 24),
           Expanded(
@@ -446,9 +463,7 @@ class TransitionDemoPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
-      ),
+      appBar: AppBar(title: Text(title)),
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -487,7 +502,6 @@ class _AnimatedBottomNavDemoState extends State<AnimatedBottomNavDemo>
     with TickerProviderStateMixin {
   int _currentIndex = 0;
   late AnimationController _animationController;
-  late Animation<double> _animation;
 
   @override
   void initState() {
@@ -496,13 +510,6 @@ class _AnimatedBottomNavDemoState extends State<AnimatedBottomNavDemo>
       duration: const Duration(milliseconds: 300),
       vsync: this,
     );
-    _animation = Tween<double>(
-      begin: 0,
-      end: 1,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeInOut,
-    ));
   }
 
   @override
@@ -542,18 +549,12 @@ class _AnimatedBottomNavDemoState extends State<AnimatedBottomNavDemo>
             const SizedBox(height: 24),
             Text(
               'Screen ${index + 1}',
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
             Text(
               'This is content for tab ${index + 1}',
-              style: TextStyle(
-                fontSize: 16,
-                color: Colors.grey[600],
-              ),
+              style: TextStyle(fontSize: 16, color: Colors.grey[600]),
             ),
           ],
         ),
@@ -568,76 +569,79 @@ class _AnimatedBottomNavDemoState extends State<AnimatedBottomNavDemo>
         color: Colors.white,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, -2),
           ),
         ],
       ),
-      child: Row(
-        children: List.generate(4, (index) {
-          return Expanded(
-            child: GestureDetector(
-              onTap: () {
-                setState(() {
-                  _currentIndex = index;
-                });
-                _animationController.reset();
-                _animationController.forward();
-              },
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 300),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      padding: const EdgeInsets.all(8),
-                      decoration: BoxDecoration(
-                        color: _currentIndex == index
-                            ? _getColorForIndex(index).withOpacity(0.2)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: Icon(
-                        _getIconForIndex(index),
-                        color: _currentIndex == index
-                            ? _getColorForIndex(index)
-                            : Colors.grey,
-                        size: _currentIndex == index ? 28 : 24,
-                      ),
-                    ),
-                    const SizedBox(height: 4),
-                    AnimatedOpacity(
-                      duration: const Duration(milliseconds: 300),
-                      opacity: _currentIndex == index ? 1.0 : 0.0,
-                      child: Container(
-                        width: 6,
-                        height: 6,
-                        decoration: BoxDecoration(
-                          color: _getColorForIndex(index),
-                          shape: BoxShape.circle,
+      child: SafeArea(
+        top: false,
+        child: Row(
+          children: List.generate(4, (index) {
+            return Expanded(
+              child: GestureDetector(
+                onTap: () {
+                  setState(() {
+                    _currentIndex = index;
+                  });
+                  _animationController.reset();
+                  _animationController.forward();
+                },
+                child: AnimatedContainer(
+                  duration: const Duration(milliseconds: 300),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Flexible(
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                            color: _currentIndex == index
+                                ? _getColorForIndex(
+                                    index,
+                                  ).withValues(alpha: 0.2)
+                                : Colors.transparent,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: Icon(
+                            _getIconForIndex(index),
+                            color: _currentIndex == index
+                                ? _getColorForIndex(index)
+                                : Colors.grey,
+                            size: _currentIndex == index ? 28 : 24,
+                          ),
                         ),
                       ),
-                    ),
-                  ],
+                      const SizedBox(height: 4),
+                      AnimatedOpacity(
+                        duration: const Duration(milliseconds: 300),
+                        opacity: _currentIndex == index ? 1.0 : 0.0,
+                        child: Container(
+                          width: 6,
+                          height: 6,
+                          decoration: BoxDecoration(
+                            color: _getColorForIndex(index),
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
-          );
-        }),
+            );
+          }),
+        ),
       ),
     );
   }
 
   IconData _getIconForIndex(int index) {
-    const icons = [
-      Icons.home,
-      Icons.search,
-      Icons.favorite,
-      Icons.person,
-    ];
-    return icons[index];
+    const icons = [Icons.home, Icons.search, Icons.favorite, Icons.person];
+    return icons[index % icons.length];
   }
 
   Color _getColorForIndex(int index) {
@@ -647,6 +651,6 @@ class _AnimatedBottomNavDemoState extends State<AnimatedBottomNavDemo>
       Color(0xFFE17055),
       Color(0xFFF39C12),
     ];
-    return colors[index];
+    return colors[index % colors.length];
   }
 }

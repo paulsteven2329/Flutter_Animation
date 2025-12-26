@@ -18,7 +18,7 @@ class _BreathingButtonState extends State<BreathingButton>
   @override
   void initState() {
     super.initState();
-    
+
     // Breathing animation controller
     _breathingController = AnimationController(
       duration: const Duration(seconds: 2),
@@ -32,31 +32,27 @@ class _BreathingButtonState extends State<BreathingButton>
     );
 
     // Scale animation for breathing effect
-    _scaleAnimation = Tween<double>(
-      begin: 1.0,
-      end: 1.1,
-    ).animate(CurvedAnimation(
-      parent: _breathingController,
-      curve: Curves.easeInOut,
-    ));
+    _scaleAnimation = Tween<double>(begin: 1.0, end: 1.1).animate(
+      CurvedAnimation(parent: _breathingController, curve: Curves.easeInOut),
+    );
 
     // Tap feedback animation
     _tapAnimation = Tween<double>(
       begin: 1.0,
       end: 0.95,
-    ).animate(CurvedAnimation(
-      parent: _tapController,
-      curve: Curves.easeInOut,
-    ));
+    ).animate(CurvedAnimation(parent: _tapController, curve: Curves.easeInOut));
 
     // Color animation for breathing effect
-    _colorAnimation = ColorTween(
-      begin: const Color(0xFF6C5CE7),
-      end: const Color(0xFF00B894),
-    ).animate(CurvedAnimation(
-      parent: _breathingController,
-      curve: Curves.easeInOut,
-    ));
+    _colorAnimation =
+        ColorTween(
+          begin: const Color(0xFF6C5CE7),
+          end: const Color(0xFF00B894),
+        ).animate(
+          CurvedAnimation(
+            parent: _breathingController,
+            curve: Curves.easeInOut,
+          ),
+        );
 
     // Start the breathing animation
     _breathingController.repeat(reverse: true);
@@ -90,7 +86,11 @@ class _BreathingButtonState extends State<BreathingButton>
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: _colorAnimation.value?.withOpacity(0.3) ?? Colors.transparent,
+                  // ignore: deprecated_member_use
+                  color:
+                      // ignore: deprecated_member_use
+                      _colorAnimation.value?.withOpacity(0.3) ??
+                      Colors.transparent,
                   blurRadius: 20 * _scaleAnimation.value,
                   spreadRadius: 5 * _scaleAnimation.value,
                 ),
@@ -102,11 +102,7 @@ class _BreathingButtonState extends State<BreathingButton>
                 borderRadius: BorderRadius.circular(60),
                 onTap: _onTap,
                 child: const Center(
-                  child: Icon(
-                    Icons.favorite,
-                    color: Colors.white,
-                    size: 40,
-                  ),
+                  child: Icon(Icons.favorite, color: Colors.white, size: 40),
                 ),
               ),
             ),

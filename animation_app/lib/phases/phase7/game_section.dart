@@ -42,21 +42,15 @@ class _GameSectionState extends State<GameSection> {
         children: [
           const Text(
             'Interactive Games',
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-            ),
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
           ),
           const SizedBox(height: 8),
           Text(
             'Apply your animation skills in these mini-games',
-            style: TextStyle(
-              fontSize: 16,
-              color: Colors.grey[600],
-            ),
+            style: TextStyle(fontSize: 16, color: Colors.grey[600]),
           ),
           const SizedBox(height: 24),
-          
+
           // Game selector
           Container(
             height: 60,
@@ -79,9 +73,9 @@ class _GameSectionState extends State<GameSection> {
                       duration: const Duration(milliseconds: 300),
                       margin: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: isSelected 
-                          ? _games[index].color 
-                          : Colors.transparent,
+                        color: isSelected
+                            ? _games[index].color
+                            : Colors.transparent,
                         borderRadius: BorderRadius.circular(22),
                       ),
                       child: Center(
@@ -100,9 +94,9 @@ class _GameSectionState extends State<GameSection> {
               }),
             ),
           ),
-          
+
           const SizedBox(height: 24),
-          
+
           // Game content
           Expanded(
             child: AnimatedSwitcher(
@@ -154,10 +148,19 @@ class AnimationPuzzleGame extends StatefulWidget {
 class _AnimationPuzzleGameState extends State<AnimationPuzzleGame>
     with TickerProviderStateMixin {
   late AnimationController _controller;
-  List<int> _pieces = [1, 2, 3, 4, 5, 6, 7, 8, 0]; // 0 represents empty space
-  List<int> _solution = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+  final List<int> _pieces = [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    0,
+  ]; // 0 represents empty space
+  final List<int> _solution = [1, 2, 3, 4, 5, 6, 7, 8, 0];
   int _moves = 0;
-  bool _isWon = false;
 
   @override
   void initState() {
@@ -179,7 +182,6 @@ class _AnimationPuzzleGameState extends State<AnimationPuzzleGame>
     setState(() {
       _pieces.shuffle();
       _moves = 0;
-      _isWon = false;
     });
   }
 
@@ -207,9 +209,7 @@ class _AnimationPuzzleGameState extends State<AnimationPuzzleGame>
 
       // Check if won
       if (_pieces.toString() == _solution.toString()) {
-        setState(() {
-          _isWon = true;
-        });
+        setState(() {});
         _showWinDialog();
       }
     }
@@ -339,7 +339,7 @@ class ParticleBurstGame extends StatefulWidget {
 class _ParticleBurstGameState extends State<ParticleBurstGame>
     with TickerProviderStateMixin {
   late AnimationController _controller;
-  List<Particle> _particles = [];
+  final List<Particle> _particles = [];
   int _score = 0;
 
   @override
@@ -361,21 +361,23 @@ class _ParticleBurstGameState extends State<ParticleBurstGame>
     setState(() {
       _particles.clear();
       final random = math.Random();
-      
+
       for (int i = 0; i < 20; i++) {
-        _particles.add(Particle(
-          x: position.dx,
-          y: position.dy,
-          velocityX: (random.nextDouble() - 0.5) * 200,
-          velocityY: (random.nextDouble() - 0.5) * 200,
-          color: Color.fromRGBO(
-            random.nextInt(255),
-            random.nextInt(255),
-            random.nextInt(255),
-            1,
+        _particles.add(
+          Particle(
+            x: position.dx,
+            y: position.dy,
+            velocityX: (random.nextDouble() - 0.5) * 200,
+            velocityY: (random.nextDouble() - 0.5) * 200,
+            color: Color.fromRGBO(
+              random.nextInt(255),
+              random.nextInt(255),
+              random.nextInt(255),
+              1,
+            ),
+            size: random.nextDouble() * 8 + 4,
           ),
-          size: random.nextDouble() * 8 + 4,
-        ));
+        );
       }
       _score += 10;
     });
@@ -419,8 +421,11 @@ class _ParticleBurstGameState extends State<ParticleBurstGame>
         Expanded(
           child: GestureDetector(
             onTapDown: (details) {
-              final RenderBox renderBox = context.findRenderObject() as RenderBox;
-              final localPosition = renderBox.globalToLocal(details.globalPosition);
+              final RenderBox renderBox =
+                  context.findRenderObject() as RenderBox;
+              final localPosition = renderBox.globalToLocal(
+                details.globalPosition,
+              );
               _createBurst(localPosition);
             },
             child: Container(
@@ -435,10 +440,7 @@ class _ParticleBurstGameState extends State<ParticleBurstGame>
                   const Center(
                     child: Text(
                       'Tap anywhere to create particle bursts!',
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.grey,
-                      ),
+                      style: TextStyle(fontSize: 18, color: Colors.grey),
                     ),
                   ),
                   AnimatedBuilder(
@@ -446,7 +448,10 @@ class _ParticleBurstGameState extends State<ParticleBurstGame>
                     builder: (context, child) {
                       return CustomPaint(
                         size: Size.infinite,
-                        painter: ParticleBurstPainter(_particles, _controller.value),
+                        painter: ParticleBurstPainter(
+                          _particles,
+                          _controller.value,
+                        ),
                       );
                     },
                   ),
@@ -594,13 +599,19 @@ class _PathTracerGameState extends State<PathTracerGame>
         Expanded(
           child: GestureDetector(
             onPanStart: (details) {
-              final RenderBox renderBox = context.findRenderObject() as RenderBox;
-              final localPosition = renderBox.globalToLocal(details.globalPosition);
+              final RenderBox renderBox =
+                  context.findRenderObject() as RenderBox;
+              final localPosition = renderBox.globalToLocal(
+                details.globalPosition,
+              );
               _startDrawing(localPosition);
             },
             onPanUpdate: (details) {
-              final RenderBox renderBox = context.findRenderObject() as RenderBox;
-              final localPosition = renderBox.globalToLocal(details.globalPosition);
+              final RenderBox renderBox =
+                  context.findRenderObject() as RenderBox;
+              final localPosition = renderBox.globalToLocal(
+                details.globalPosition,
+              );
               _addPoint(localPosition);
             },
             onPanEnd: (details) {
@@ -618,10 +629,7 @@ class _PathTracerGameState extends State<PathTracerGame>
                   const Center(
                     child: Text(
                       'Draw paths with your finger!',
-                      style: TextStyle(
-                        fontSize: 18,
-                        color: Colors.grey,
-                      ),
+                      style: TextStyle(fontSize: 18, color: Colors.grey),
                     ),
                   ),
                   AnimatedBuilder(
@@ -661,7 +669,7 @@ class PathTracerPainter extends CustomPainter {
 
     final path = Path();
     path.moveTo(points.first.dx, points.first.dy);
-    
+
     for (int i = 1; i < points.length; i++) {
       path.lineTo(points[i].dx, points[i].dy);
     }
@@ -669,7 +677,10 @@ class PathTracerPainter extends CustomPainter {
     // Animate the path drawing
     final pathMetrics = path.computeMetrics();
     for (final metric in pathMetrics) {
-      final extractedPath = metric.extractPath(0, metric.length * animationValue);
+      final extractedPath = metric.extractPath(
+        0,
+        metric.length * animationValue,
+      );
       canvas.drawPath(extractedPath, paint);
     }
 
